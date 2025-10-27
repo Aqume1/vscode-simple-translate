@@ -1,0 +1,53 @@
+{
+  "name": "simple-translator",
+  "displayName": "Simple Translator",
+  "description": "A simple text translator for VSCode",
+  "version": "1.0.0",
+  "author": "Your Name",
+  "publisher": "yourusername",
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "translation",
+    "translator",
+    "language"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "simple-translator.translate",
+        "title": "Translate Selected Text",
+        "category": "Translation"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "simple-translator.translate",
+        "key": "ctrl+shift+t",
+        "mac": "cmd+shift+t",
+        "when": "editorTextFocus"
+      }
+    ],
+    "configuration": {
+      "title": "Simple Translator",
+      "properties": {
+        "simpleTranslator.defaultLanguage": {
+          "type": "string",
+          "default": "en",
+          "description": "Default target language for translation"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "echo 'Prepublish'"
+  },
+  "dependencies": {
+    "axios": "^1.6.0"
+  }
+}
